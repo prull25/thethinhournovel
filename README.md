@@ -37,4 +37,4 @@ Optional: in your provider's form settings, set the "after subscribe" redirect t
 3. Wait for DNS (minutes to a few hours), then tick **Enforce HTTPS** on the Pages settings screen.
 4. Recommended: verify the domain under your GitHub account **Settings → Pages → Add a domain**, which stops anyone else claiming it on GitHub.
 
-After the domain works, change `og:image` in `index.html` to the full URL (`https://yourdomain.com/images/og.jpg`; it currently points at the github.io address) so link previews on Instagram, iMessage and Facebook show the photo.
+The site is set up for https://thethinhour.com (see `CNAME`, `og:image`, `og:url` and the canonical link in `index.html`). If the domain ever changes, update those four places.
