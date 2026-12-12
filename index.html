@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Thin Hour, a novel by Inayat Nin</title>
+<meta name="claude:search" content="A one-page teaser website for The Thin Hour, a Gothic ghost romance novel coming soon. Visitors read the hook, a short excerpt and a tape transcript, then sign up for the newsletter or follow the book on Instagram. Dark, rainy, sepia photographs lit by a single amber lamp.">
+<meta name="description" content="A midwife. A dead man's house across the road. A lamp that burns at three in the morning. The Thin Hour, a Gothic ghost romance by Inayat Nin, is coming soon.">
+<meta property="og:title" content="The Thin Hour, a novel by Inayat Nin">
+<meta property="og:description" content="There's a light in the house across the road. Nobody has lived there in thirty years. Coming soon.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/house.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1411">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --night:#0e1411;      /* wet fir at 3 a.m. */
+  --moss:#18211b;
+  --paper:#e7dcc5;      /* sepia photograph */
+  --paper-ink:#221c15;
+  --ink:#e9e1cf;
+  --dim:#a99f8b;
+  --lamp:#eab057;       /* honey through a jar */
+  --lamp-deep:#c9822b;
+  --serif:"EB Garamond",Georgia,"Times New Roman",serif;
+  --fell:"IM Fell English",Georgia,serif;
+  --tape:"Courier Prime","Courier New",monospace;
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--night);color:var(--ink);font:18px/1.6 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--lamp)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+h1,h2,h3{font-family:var(--fell);font-weight:400;line-height:1.05;margin:0}
+p{margin:0 0 1em}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:56px 0;
+  background:radial-gradient(120% 80% at 75% 30%,#1b261f 0%,var(--night) 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center;width:100%}
+.title{font-size:clamp(56px,9vw,118px);letter-spacing:.01em;color:var(--ink)}
+.title span{display:block;font-style:italic;font-size:.42em;color:var(--dim);margin-bottom:.15em}
+.hook{font-family:var(--fell);font-size:clamp(22px,2.4vw,30px);line-height:1.3;margin:28px 0 10px;max-width:26ch}
+.hook em{color:var(--lamp);font-style:italic}
+.byline{color:var(--dim);font-size:18px;margin:18px 0 34px}
+.byline b{color:var(--ink);font-weight:500}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:2px;font:500 17px var(--serif);text-decoration:none;cursor:pointer;border:1px solid var(--lamp);transition:background .25s,color .25s,box-shadow .25s}
+.btn.solid{background:var(--lamp);color:#1a120a}
+.btn.solid:hover{background:#f3c274;box-shadow:0 0 34px rgba(234,176,87,.35)}
+.btn.ghost{color:var(--ink);border-color:rgba(233,225,207,.35)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn svg{width:20px;height:20px}
+.photo{position:relative;justify-self:end;width:min(100%,470px)}
+.photo img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:sepia(.35) contrast(1.05) brightness(.8);
+  -webkit-mask-image:radial-gradient(130% 100% at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(130% 100% at 50% 45%,#000 55%,transparent 100%)}
+.glow{position:absolute;left:37.2%;top:35.2%;width:5.5%;aspect-ratio:1;border-radius:2px;background:var(--lamp);
+  box-shadow:0 0 18px 6px rgba(234,176,87,.75),0 0 90px 40px rgba(234,176,87,.22);mix-blend-mode:screen;opacity:0;animation:lamp 9s ease-in-out infinite}
+@keyframes lamp{0%,18%{opacity:0}30%,62%{opacity:.85}70%{opacity:.5}78%,100%{opacity:0}}
+.coming{position:absolute;right:0;bottom:-8px;font-family:var(--fell);font-style:italic;color:var(--dim);font-size:16px}
+.rain{position:absolute;inset:0;pointer-events:none;opacity:.10;
+  background-image:repeating-linear-gradient(104deg,transparent 0 7px,rgba(233,225,207,.5) 7px 8px,transparent 8px 23px);
+  background-size:140px 140px;animation:rain 1.1s linear infinite}
+@keyframes rain{to{background-position:-30px 140px}}
+.scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--dim);font-size:14px;text-decoration:none;font-style:italic}
+
+/* ---------- excerpt (paper band) ---------- */
+.excerpt{background:var(--paper);color:var(--paper-ink);padding:clamp(64px,9vw,120px) 0}
+.excerpt .wrap{max-width:780px}
+.excerpt .label{font-family:var(--fell);font-style:italic;font-size:19px;color:#6d5d45;margin-bottom:26px}
+.excerpt p{font-size:clamp(19px,2vw,22px);line-height:1.65}
+.excerpt .big{font-family:var(--fell);font-size:clamp(30px,4.2vw,46px);line-height:1.15;margin:.6em 0 .7em;color:#1a140e}
+.excerpt .out{font-family:var(--fell);font-style:italic;font-size:clamp(30px,4vw,44px);margin:.5em 0 0;color:#8a5a1c}
+
+/* ---------- story ---------- */
+.story{padding:clamp(72px,10vw,130px) 0;background:var(--night)}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:start}
+.story h2{font-size:clamp(36px,4.6vw,52px);margin-bottom:28px}
+.story h2 em{color:var(--lamp)}
+.story p{color:#d9d0bd;max-width:62ch}
+.story .turn{font-family:var(--fell);font-size:clamp(22px,2.4vw,27px);line-height:1.35;color:var(--ink);margin:1.2em 0;padding-left:20px;border-left:2px solid var(--lamp)}
+.story figure{margin:0;position:sticky;top:40px}
+.story figure img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:sepia(.4) brightness(.85)}
+figcaption{font-family:var(--fell);font-style:italic;color:var(--dim);font-size:16px;margin-top:12px}
+
+/* ---------- tape ---------- */
+.tape{position:relative;padding:clamp(80px,11vw,150px) 0;background:#0a0d0b;overflow:hidden}
+.tape::before{content:"";position:absolute;inset:0;background:url(images/recorder.jpg) center/cover no-repeat;opacity:.32;filter:saturate(.8)}
+.tape::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0d0b 15%,rgba(10,13,11,.55) 60%,rgba(10,13,11,.2))}
+.tape .wrap{position:relative;z-index:1}
+.cassette{max-width:600px;font-family:var(--tape);font-size:17px;line-height:1.75;color:#d8d2c2}
+.cassette .lbl{display:inline-block;background:#efe6d0;color:#231b12;padding:8px 16px;font-size:16px;transform:rotate(-1.2deg);margin-bottom:34px;box-shadow:2px 3px 0 rgba(0,0,0,.4)}
+.cassette .meta{color:#8f8877}
+.cassette .hiss{color:#6f6a5e}
+.cassette .voice{font-size:clamp(26px,3.4vw,36px);color:var(--lamp);margin:.4em 0;letter-spacing:.02em;text-shadow:0 0 24px rgba(234,176,87,.45)}
+.cassette .note{font-family:var(--fell);font-style:italic;font-size:22px;color:var(--ink);margin-top:34px}
+.rec{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d23b2a;margin-right:8px;box-shadow:0 0 10px #d23b2a;animation:rec 1.6s steps(2) infinite}
+@keyframes rec{50%{opacity:.2}}
+
+/* ---------- thin hour ---------- */
+.hour{background:var(--moss);padding:clamp(72px,10vw,130px) 0}
+.hour .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px)}
+.def h2{font-size:clamp(40px,5vw,58px)}
+.def .pos{font-style:italic;color:var(--dim);margin:8px 0 22px;font-size:18px}
+.def p.q{font-size:clamp(19px,1.9vw,21px);color:#ddd4c1}
+.def .who{color:var(--dim);font-style:italic}
+.inside h3{font-size:30px;margin-bottom:18px;color:var(--ink)}
+.inside ul{list-style:none;margin:0;padding:0}
+.inside li{padding:14px 0;border-top:1px solid rgba(233,225,207,.14);font-size:19px;display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px}
+.inside li::before{content:"";width:8px;height:8px;margin-top:11px;background:var(--lamp);box-shadow:0 0 10px var(--lamp)}
+.inside .comps{margin-top:26px;color:var(--dim);font-style:italic}
+
+/* ---------- signup ---------- */
+.signup{position:relative;padding:clamp(80px,11vw,140px) 0;text-align:center;
+  background:radial-gradient(60% 70% at 50% 0%,rgba(234,176,87,.22),transparent 70%),var(--night)}
+.signup .wrap{max-width:720px}
+.window{width:56px;height:72px;margin:0 auto 30px;border:3px solid #3a3226;background:linear-gradient(var(--lamp),var(--lamp-deep));
+  box-shadow:0 0 40px 10px rgba(234,176,87,.35);position:relative}
+.window::before,.window::after{content:"";position:absolute;background:#3a3226}
+.window::before{left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%)}
+.window::after{top:50%;left:0;right:0;height:3px;transform:translateY(-50%)}
+.signup h2{font-size:clamp(42px,6vw,68px);margin-bottom:16px}
+.signup p.lede{color:#d9d0bd;font-size:19px;max-width:52ch;margin:0 auto 34px}
+form{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:560px;margin:0 auto}
+input[type=email]{flex:1 1 260px;min-height:52px;padding:0 18px;font:17px var(--serif);background:rgba(233,225,207,.06);color:var(--ink);border:1px solid rgba(233,225,207,.3);border-radius:2px}
+input[type=email]::placeholder{color:#8c8474}
+form .btn{min-height:52px}
+.hp{position:absolute;left:-9999px}
+.formnote{min-height:1.6em;margin-top:16px;color:var(--dim);font-size:16px}
+.formnote.ok{color:var(--lamp)}
+.ig{margin-top:48px;color:var(--dim)}
+.ig a{display:inline-flex;align-items:center;gap:10px;font-size:20px;text-decoration:none;color:var(--ink);border-bottom:1px solid rgba(234,176,87,.5);padding-bottom:2px}
+.ig a:hover{color:var(--lamp)}
+.ig svg{width:22px;height:22px}
+
+footer{background:#090c0a;color:#7f7869;font-size:15px;padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:#a99f8b}
+
+@media(max-width:820px){
+  .hero{min-height:auto;padding:40px 0 80px}
+  .hero .wrap,.story .wrap,.hour .wrap{grid-template-columns:minmax(0,1fr)}
+  .photo{justify-self:center;width:min(78%,320px);order:-1}
+  .story figure{position:static}
+  .tape::after{background:linear-gradient(#0a0d0b 0%,rgba(10,13,11,.75) 100%)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .glow{opacity:.75}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="rain" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h1 class="title"><span>a novel</span>The Thin Hour</h1>
+      <p class="hook">There's a light in the house across the road.<br>Nobody has lived there in <em>thirty years.</em></p>
+      <p class="byline">by <b>Inayat Nin</b> &nbsp;·&nbsp; coming soon</p>
+      <div class="ctas">
+        <a class="btn solid" href="#signup">Leave a light on</a>
+        <a class="btn ghost" href="https://instagram.com/the.thin.hour.novel" rel="noopener" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+          @the.thin.hour.novel
+        </a>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="images/house.jpg" alt="An old clapboard house half swallowed by trees and brambles, in sepia" width="896" height="1195">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="coming">Calder Ridge Road</div>
+    </div>
+  </div>
+  <a class="scrollcue" href="#excerpt">read the first page ↓</a>
+</header>
+
+<section class="excerpt" id="excerpt">
+  <div class="wrap">
+    <div class="label">From chapter one, 3 a.m.</div>
+    <p>Across the road, the black mass of the blackberries, and above it, the swaybacked porch, and above the porch, the dormer window.</p>
+    <p class="big">The dormer window had a light in it.</p>
+    <p>Not a flashlight. Flashlights moved and splayed and threw hard white circles. This was low and amber and steady, and it filled the small window evenly, the way a lamp fills a room. The color of light through a jar of honey. It sat there in the black roofline of a house that had not had electricity in thirty years, and it did not flicker.</p>
+    <p>Across the road, the light dimmed. Not like a battery dying. Not like a switch. It lowered slowly and evenly from the edges inward, the way a lamp dims when someone cups a hand around the chimney to look past it, out into the dark.</p>
+    <p class="out">Out at her.</p>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap">
+    <div>
+      <h2>The only man who ever saw her clearly <em>has been dead since 1938.</em></h2>
+      <p>Saucy Rose has spent twenty-three years catching babies, and twenty-three years married to a man who never once raised his voice, and who slowly, gently, convinced her she couldn't trust her own mind.</p>
+      <p>Now she's forty-six, newly divorced, and living alone with her dog at the end of a dirt road in the rain-soaked hills above Salem, Oregon. Across the road sits the Calder place: sunk to its windowsills in blackberries, empty for thirty years, no power.</p>
+      <p class="turn">Then a cassette tape, left running on its porch overnight, records a man's voice saying her name.</p>
+      <p>The town remembers Joshua Calder as the carpenter who walked out on his wife and three children at Christmas, 1938. <i>Least that's the story.</i> But the man on the tapes only wants to know one thing: where are his children?</p>
+      <p>To learn what really happened in that house, Saucy will have to dig up an eighty-seven-year-old secret before the bulldozers do, and trust the one thing she was taught never to trust. Her own eyes.</p>
+    </div>
+    <figure>
+      <img src="images/interior.jpg" alt="Sunlight through two dusty windows into an abandoned room with an old dresser and mirror" width="1177" height="839" loading="lazy">
+      <figcaption>Thirty years of nothing, according to the realtor.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="tape" id="tape" aria-label="A tape transcript">
+  <div class="wrap">
+    <div class="cassette">
+      <div class="lbl">MISTER J &nbsp;—&nbsp; DON'T TAPE OVER</div>
+      <div class="meta"><span class="rec" aria-hidden="true"></span>Porch rail, Calder house. Recorder left running overnight.</div>
+      <div class="hiss">[rain]</div>
+      <div class="hiss">[tape hiss]</div>
+      <div class="hiss">[tape hiss]</div>
+      <div class="hiss">[a board creaks]</div>
+      <div class="voice">“Rose.”</div>
+      <div class="hiss">[tape hiss]</div>
+      <p class="note">He read it off her mailbox.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hour" id="hour">
+  <div class="wrap">
+    <div class="def">
+      <h2>the thin hour</h2>
+      <div class="pos">noun &nbsp;·&nbsp; the hours between three and five in the morning</div>
+      <p class="q">“That's what the night nurses called it, where I trained. Three to five. The thin hour. Every nurse who's worked nights knows it. That's when they go. That's when the old man in bed six who was fine at midnight starts breathing different.”</p>
+      <p class="who">Lucy Vance, death doula</p>
+      <p class="q">It's also when babies come. Saucy would know.</p>
+    </div>
+    <div class="inside">
+      <h3>Inside</h3>
+      <ul>
+        <li>A midwife who counts heartbeats in the dark</li>
+        <li>A dog who knew before she did</li>
+        <li>A box of cassette tapes no one was meant to hear</li>
+        <li>A town story that was never true</li>
+        <li>A ghost who asks before he touches</li>
+        <li>Love at forty-six, chosen with eyes open</li>
+      </ul>
+      <p class="comps">A Gothic ghost romance with a historical mystery underneath, for readers of Simone St. James and <i>The Ghost and Mrs. Muir</i>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="signup" id="signup">
+  <div class="wrap">
+    <div class="window" aria-hidden="true"></div>
+    <h2>Leave a light on.</h2>
+    <p class="lede">Hear first when The Thin Hour has a release date, see the cover before anyone else, and get the occasional dispatch from Calder Ridge Road. No noise, and you can leave any time.</p>
+    <form id="nl" method="post" target="_blank" novalidate>
+      <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <input id="email" type="email" required autocomplete="email" placeholder="you@example.com" aria-label="Email address">
+      <button class="btn solid" type="submit">Keep me posted</button>
+    </form>
+    <div class="formnote" id="note" role="status" aria-live="polite"></div>
+    <div class="ig">or follow along on Instagram<br><br>
+      <a href="https://instagram.com/the.thin.hour.novel" rel="noopener" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+        @the.thin.hour.novel
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Inayat Nin · The Thin Hour</span>
+    <span>No animals are harmed. The dog is fine.</span>
+  </div>
+</footer>
+
+<script>
+{
+  /* ====== NEWSLETTER SETTINGS: the only part you need to edit ======
+     provider: "kit", "buttondown" or "mailchimp"
+     id:       Kit form ID (a number), Buttondown username,
+               or the full Mailchimp form action URL                      */
+  const NEWSLETTER = { provider: "", id: "" };
+  /* ================================================================= */
+
+  const P = {
+    kit:        { action: id => `https://app.kit.com/forms/${id}/subscriptions`, field: "email_address" },
+    buttondown: { action: id => `https://buttondown.com/api/emails/embed-subscribe/${id}`, field: "email" },
+    mailchimp:  { action: id => id, field: "EMAIL" }
+  };
+  const form = document.getElementById("nl");
+  const email = document.getElementById("email");
+  const note = document.getElementById("note");
+  const cfg = P[NEWSLETTER.provider];
+  if (cfg && NEWSLETTER.id) { form.action = cfg.action(NEWSLETTER.id); email.name = cfg.field; }
+
+  form.addEventListener("submit", e => {
+    note.className = "formnote";
+    if (form.website.value) { e.preventDefault(); return; }
+    if (!email.value || !email.checkValidity()) {
+      e.preventDefault(); note.textContent = "That email doesn't look quite right."; email.focus(); return;
+    }
+    if (!cfg || !NEWSLETTER.id) {
+      e.preventDefault(); note.textContent = "The newsletter isn't connected yet. Check back soon, or follow on Instagram.";
+      return;
+    }
+    note.className = "formnote ok";
+    note.textContent = "Thank you. Check your inbox to confirm.";
+  });
+
+  if (location.hash === "#thanks") { note.className = "formnote ok"; note.textContent = "You're on the list. We'll leave the light on."; }
+  document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
